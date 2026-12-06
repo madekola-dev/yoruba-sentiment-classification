@@ -1,4 +1,4 @@
-# Sentiment Classification of Yoruba Social Media Text Using Machine Learning
+# Sentiment Classification of Yoruba Social Media Text Using Classical Machine Learning
 
 ## 1. Project Overview
 
@@ -8,15 +8,20 @@ This project develops a machine learning system for classifying Yoruba social me
 - Negative
 - Neutral
 
-The project uses the Yoruba subset of the AfriSenti dataset and explores traditional machine learning approaches for low-resource language sentiment analysis.
+Using the Yoruba subset of the AfriSenti dataset, the project investigates classical machine learning approaches for sentiment analysis in a low-resource language.
 
-The selected model is a Linear Support Vector Machine (Linear SVM) implemented using a scikit-learn pipeline.
+Three classification algorithms were evaluated, with a Linear Support Vector Machine (Linear SVM), implemented using a scikit-learn pipeline, selected as the final model.
+
+### Live Application and API
+![alt text](image.png)
+
+- **Live application:** https://yoruba-sentiment-classifier-v1.streamlit.app/
+- **Backend API:** https://yoruba-sentiment-classification.onrender.com/
+- **Interactive API documentation:** https://yoruba-sentiment-classification.onrender.com/docs
 
 ## 2. Dataset
 
-The dataset is obtained from the AfriSenti repository:
-
-https://github.com/afrisenti-semeval/afrisent-semeval-2023/tree/main/data
+The dataset is obtained from the [AfriSenti repository](https://github.com/afrisenti-semeval/afrisent-semeval-2023/tree/main/data).
 
 The Yoruba subset contains three original data splits:
 
@@ -25,11 +30,19 @@ The Yoruba subset contains three original data splits:
 | Training | 8,522 |
 | Development | 2,090 |
 | Test | 4,515 |
-| Total | 15,127 |
+| **Total** | **15,127** |
 
 An exact train-development overlap investigation identified 237 overlapping tweets. These records were excluded from the development data used for model selection, resulting in 1,853 development samples.
 
 The original dataset files were preserved.
+
+The training set contains three sentiment classes:
+
+| Sentiment | Samples | Percentage |
+|---|---:|---:|
+| Positive | 3,542 | 41.56% |
+| Neutral | 3,108 | 36.47% |
+| Negative | 1,872 | 21.97% |
 
 ## 3. Technologies Used
 
@@ -38,6 +51,7 @@ The original dataset files were preserved.
 - Scikit-learn
 - TF-IDF vectorization
 - FastAPI
+- Streamlit
 - Pydantic
 - Joblib
 - Pytest
@@ -75,7 +89,7 @@ yoruba_sentiment_project/
 ├── requirements.txt
 ├── .gitignore
 └── README.md
-
+```
 
 ## 5. Model Development
 
@@ -85,15 +99,33 @@ Three machine learning algorithms were evaluated:
 2. Logistic Regression
 3. Linear Support Vector Machine
 
-TF-IDF with unigram and bigram features was combined with nine linguistic features: word count, character count, average word length, punctuation, hashtags, mentions, URLs, Yoruba diacritics and emojis.
+The feature extraction process combines TF-IDF unigram and bigram features with nine numerical features:
 
-A ColumnTransformer combined text and numerical features. Hyperparameter tuning used stratified five-fold cross-validation with Macro F1 as the selection metric.
+- Word count
+- Character count
+- Average word length
+- Punctuation count
+- Hashtag count
+- Mention count
+- URL count
+- Yoruba diacritic count
+- Emoji count
 
-The Linear SVM was selected based on its cross-validation and development-set performance.
+A scikit-learn `ColumnTransformer` combines the text and numerical features into a unified representation.
+
+Hyperparameter tuning used stratified five-fold cross-validation, with macro F1 as the selection metric.
+
+The selected model was Linear SVM with:
+
+- `C=0.5`
+- `class_weight="balanced"`
+- `max_iter=50000`
+
+The model was selected based on its cross-validation and development-set performance.
 
 ## 6. Final Test Results
 
-The selected model achieved the following results on the untouched test set:
+The selected model was evaluated on the untouched test set.
 
 | Metric | Score |
 |---|---:|
@@ -102,103 +134,117 @@ The selected model achieved the following results on the untouched test set:
 | Macro Recall | 0.7302 |
 | Macro F1 | 0.7272 |
 
-The model exceeded the project's target Macro F1 score of 0.60.
+Per-class F1 scores:
+
+| Sentiment | F1-score |
+|---|---:|
+| Negative | 0.64 |
+| Neutral | 0.73 |
+| Positive | 0.81 |
+
+The model achieved a macro F1 score above the project's target of 0.60. Its strongest performance was on positive sentiment, while negative sentiment remained more challenging to classify.
 
 ## 7. Installation
 
-Clone or download the project and navigate to its root directory.
+Clone or download the repository and navigate to its root directory.
 
 Create a virtual environment:
 
-~~~bash
-python -m venv venv
-~~~
+```bash
+python -m venv .venv
+```
 
 Activate it on Windows:
 
-~~~bash
-venv\Scripts\activate
-~~~
+```bash
+.venv\Scripts\activate
+```
 
 On Linux or macOS:
 
-~~~bash
-source venv/bin/activate
-~~~
+```bash
+source .venv/bin/activate
+```
 
-Install dependencies:
+Install the dependencies:
 
-~~~bash
+```bash
 pip install -r requirements.txt
-~~~
+```
 
-Ensure that the dataset files and trained model are present in their respective directories.
+Ensure that the required dataset files and trained model are available in their respective directories.
 
-## 8. Running the API
+## 8. Running the API Locally
 
 From the project root, start the FastAPI application:
 
-~~~bash
+```bash
 uvicorn app.main:app --host 127.0.0.1 --port 8000
-~~~
+```
 
-API address: http://127.0.0.1:8000
+API address:
 
-Interactive API documentation: http://127.0.0.1:8000/docs
+http://127.0.0.1:8000
+
+Interactive API documentation:
+
+http://127.0.0.1:8000/docs
 
 ## 9. API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | / | API information |
-| GET | /health | Model health status |
-| POST | /predict | Predict sentiment |
+| GET | `/` | API information |
+| GET | `/health` | Model health status |
+| POST | `/predict` | Predict sentiment |
 
 Example prediction request:
 
-~~~json
+```json
 {
-  "text": "Mo nifẹ pupọ si orin yii!"
+    "text": "Mo nifẹ pupọ si orin yii!"
 }
-~~~
+```
 
 Example response:
 
-~~~json
+```json
 {
-  "text": "Mo nifẹ pupọ si orin yii!",
-  "sentiment": "positive"
+    "text": "Mo nifẹ pupọ si orin yii!",
+    "sentiment": "positive"
 }
-~~~
+```
 
-The API rejects empty, whitespace-only and missing text inputs.
+The API validates incoming text and rejects empty, whitespace-only, and missing text inputs.
 
 ## 10. Running Tests
 
 From the project root, execute:
 
-~~~bash
+```bash
 pytest -v tests/test_api.py
-~~~
+```
 
-The test suite contains six tests covering the root endpoint, health endpoint, prediction endpoint and invalid input handling.
+The tests cover the root endpoint, health endpoint, prediction endpoint, and invalid input handling.
 
 ## 11. Reproducibility
 
 The trained pipeline is saved using Joblib at:
 
-`models/final_model.joblib`
+```text
+models/final_model.joblib
+```
 
-The pipeline contains the fitted TF-IDF vectorizer, numerical feature extraction, preprocessing and trained classifier.
+The saved pipeline contains the fitted feature extraction components and trained classifier.
 
 The custom transformer in `src/preprocessing.py` must remain importable when loading the saved model. Only load model artifacts from trusted sources.
 
 ## 12. Limitations
 
 - The model is trained specifically on the Yoruba subset of AfriSenti and may not generalize to other languages.
-- Informal spelling, code-switching, slang, sarcasm and contextual expressions may affect predictions.
+- Informal spelling, code-switching, slang, sarcasm, and contextual expressions may affect predictions.
 - The dataset may not represent all Yoruba speakers or communication settings.
-- Some negative expressions are misclassified, demonstrating limitations in the model's ability to capture sentiment from context.
+- Negative sentiment is more challenging to classify than positive sentiment, indicating limitations in capturing sentiment from context.
 
 ## 13. Acknowledgements
 
