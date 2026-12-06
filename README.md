@@ -253,3 +253,8 @@ This project uses the AfriSenti dataset developed for sentiment analysis in Afri
 Dataset repository:
 
 https://github.com/afrisenti-semeval/afrisent-semeval-2023
+
+
+## 14. AI Use Disclosure
+
+Generative AI tools, including ChatGPT, were used as supplementary aids during this project for technical explanations, debugging assistance, code suggestions, and documentation refinement. All AI-assisted suggestions were reviewed, evaluated, and adapted where appropriate. The project implementation, experimental decisions, result interpretation, and final submission remain the author's responsibility.
