@@ -190,7 +190,27 @@ Interactive API documentation:
 
 http://127.0.0.1:8000/docs
 
-## 9. API Endpoints
+## 9. Running the Streamlit Frontend
+
+The project includes a Streamlit interface that allows users to enter Yoruba text and view the predicted sentiment.
+
+First, ensure the FastAPI backend is running locally.
+
+In a separate terminal, navigate to the project root, activate your virtual environment, and run:
+
+```bash
+streamlit run streamlit_app.py
+```
+
+Streamlit will launch the application in your default browser. The frontend communicates with the FastAPI backend to obtain sentiment predictions.
+
+For local development, ensure the frontend's API URL points to:
+
+```text
+http://127.0.0.1:8000/predict
+```
+
+## 10. API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
@@ -217,7 +237,7 @@ Example response:
 
 The API validates incoming text and rejects empty, whitespace-only, and missing text inputs.
 
-## 10. Running Tests
+## 11. Running Tests
 
 From the project root, execute:
 
@@ -227,7 +247,7 @@ pytest -v tests/test_api.py
 
 The tests cover the root endpoint, health endpoint, prediction endpoint, and invalid input handling.
 
-## 11. Reproducibility
+## 12. Reproducibility
 
 The trained pipeline is saved using Joblib at:
 
@@ -239,14 +259,14 @@ The saved pipeline contains the fitted feature extraction components and trained
 
 The custom transformer in `src/preprocessing.py` must remain importable when loading the saved model. Only load model artifacts from trusted sources.
 
-## 12. Limitations
+## 13. Limitations
 
 - The model is trained specifically on the Yoruba subset of AfriSenti and may not generalize to other languages.
 - Informal spelling, code-switching, slang, sarcasm, and contextual expressions may affect predictions.
 - The dataset may not represent all Yoruba speakers or communication settings.
 - Negative sentiment is more challenging to classify than positive sentiment, indicating limitations in capturing sentiment from context.
 
-## 13. Acknowledgements
+## 14. Acknowledgements
 
 This project uses the AfriSenti dataset developed for sentiment analysis in African languages.
 
@@ -255,6 +275,7 @@ Dataset repository:
 https://github.com/afrisenti-semeval/afrisent-semeval-2023
 
 
-## 14. AI Use Disclosure
+
+## 15. AI Use Disclosure
 
 Generative AI tools, including ChatGPT, were used as supplementary aids during this project for technical explanations, debugging assistance, code suggestions, and documentation refinement. All AI-assisted suggestions were reviewed, evaluated, and adapted where appropriate. The project implementation, experimental decisions, result interpretation, and final submission remain the author's responsibility.
